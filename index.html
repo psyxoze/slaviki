@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIGITAL STORE — цифровые товары</title>
+  <meta name="description" content="Мгновенная доставка цифровых товаров: курсы, шаблоны, ключи, подписки.">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #1a1a1a;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --radius: 12px;
+    }
+    html[data-theme="dark"] {
+      --bg: #111113;
+      --surface: #1c1c1f;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #2e2e33;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Хедер */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo { font-weight: 700; font-size: 18px; letter-spacing: -0.5px; text-decoration: none; color: var(--text); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .icon-btn {
+      background: none; border: 1px solid var(--border); border-radius: var(--radius);
+      width: 40px; height: 40px; cursor: pointer; font-size: 17px;
+      color: var(--text); display: grid; place-items: center; transition: background .2s;
+    }
+    .icon-btn:hover { background: var(--border); }
+    .burger { display: none; }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .burger { display: grid; }
+    }
+
+    /* Герой */
+    .hero { padding: 96px 0 72px; text-align: center; }
+    .hero h1 {
+      font-size: clamp(36px, 7vw, 64px);
+      font-weight: 700; letter-spacing: -2px; line-height: 1.1;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      max-width: 520px; margin: 20px auto 32px;
+      color: var(--muted); font-size: 18px;
+    }
+    .btn {
+      display: inline-block; padding: 14px 32px; border-radius: var(--radius);
+      font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer;
+      border: none; transition: background .2s, transform .15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    html[data-theme="dark"] .btn-primary { color: #111; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-ghost { background: none; border: 1px solid var(--border); color: var(--text); margin-left: 12px; }
+    .btn-ghost:hover { background: var(--border); }
+
+    /* Преимущества */
+    .section { padding: 72px 0; }
+    .section-title { font-size: 28px; font-weight: 700; letter-spacing: -1px; margin-bottom: 40px; }
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .feature {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+    }
+    .feature .icon { font-size: 24px; margin-bottom: 12px; }
+    .feature h3 { font-size: 17px; margin-bottom: 6px; }
+    .feature p { color: var(--muted); font-size: 14px; }
+
+    /* Каталог */
+    .catalog {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--muted); }
+    .card .tag {
+      font-size: 12px; color: var(--accent); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .card h3 { font-size: 18px; }
+    .card p { color: var(--muted); font-size: 14px; flex: 1; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    .price { font-weight: 700; font-size: 18px; }
+    .buy {
+      background: var(--text); color: var(--bg); border: none;
+      padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 14px;
+      transition: opacity .2s;
+    }
+    .buy:hover { opacity: .8; }
+
+    /* Как это работает */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .step-num {
+      font-size: 40px; font-weight: 700; color: var(--accent); opacity: .25;
+      line-height: 1; margin-bottom: 12px;
+    }
+    .step h3 { font-size: 17px; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: 14px; }
+
+    /* FAQ */
+    details {
+      border-bottom: 1px solid var(--border); padding: 20px 0;
+    }
+    summary {
+      font-weight: 600; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    summary::after { content: "+"; font-size: 20px; color: var(--muted); transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--muted); margin-top: 12px; font-size: 15px; }
+
+    /* CTA */
+    .cta {
+      text-align: center; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; padding: 64px 24px;
+    }
+    .cta h2 { font-size: 30px; letter-spacing: -1px; margin-bottom: 12px; }
+    .cta p { color: var(--muted); margin-bottom: 28px; }
+
+    /* Футер */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0; color: var(--muted); font-size: 14px;
+    }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    footer a { color: var(--muted); text-decoration: none; margin-right: 20px; }
+    footer a:hover { color: var(--text); }
+
+    /* Уведомление */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--text); color: var(--bg); padding: 12px 24px;
+      border-radius: 10px; font-size: 14px; opacity: 0; transition: all .3s; z-index: 20;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">DIGITAL&nbsp;STORE</a>
+    <nav class="nav-links">
+      <a href="#catalog">Каталог</a>
+      <a href="#how">Как это работает</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="toggleTheme()" title="Сменить тему" aria-label="Сменить тему">◐</button>
+      <button class="icon-btn burger" onclick="document.getElementById('catalog').scrollIntoView()" title="Каталог" aria-label="Каталог">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero container">
+    <h1>Цифровые товары<br><span>за 30 секунд</span></h1>
+    <p>Курсы, шаблоны, ключи и подписки. Оплатили — получили на почту сразу. Без ожидания и доставки.</p>
+    <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
+    <a href="#how" class="btn btn-ghost">Как это работает</a>
+  </section>
+
+  <section class="section container">
+    <h2 class="section-title">Почему у нас удобно</h2>
+    <div class="features">
+      <div class="feature">
+        <div class="icon">⚡</div>
+        <h3>Мгновенная выдача</h3>
+        <p>Файл или ключ приходит на почту через минуту после оплаты.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🔒</div>
+        <h3>Безопасная оплата</h3>
+        <p>Оплата через проверенные платёжные сервисы. Данные не храним.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">↩️</div>
+        <h3>Возврат 14 дней</h3>
+        <p>Не подошло — вернём деньги. Без лишних вопросов.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">💬</div>
+        <h3>Поддержка в чате</h3>
+        <p>Отвечаем в течение часа, ежедневно с 9:00 до 22:00.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="catalog">
+    <h2 class="section-title">Каталог</h2>
+    <div class="catalog">
+      <div class="card">
+        <span class="tag">Курс</span>
+        <h3>Основы веб-дизайна</h3>
+        <p>12 уроков, пожизненный доступ, сертификат по завершении.</p>
+        <div class="card-footer">
+          <span class="price">2 990 ₽</span>
+          <button class="buy" onclick="buy('Основы веб-дизайна')">Купить</button>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">Шаблон</span>
+        <h3>Презентация для питча</h3>
+        <p>40 слайдов для PowerPoint, Keynote и Google Slides. Редактируемые макеты.</p>
+        <div class="card-footer">
+          <span class="price">990 ₽</span>
+          <button class="buy" onclick="buy('Презентация для питча')">Купить</button>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">Ключ</span>
+        <h3>Антивирус Pro — 1 год</h3>
+        <p>Лицензионный ключ на 3 устройства. Активация мгновенная.</p>
+        <div class="card-footer">
+          <span class="price">1 490 ₽</span>
+          <button class="buy" onclick="buy('Антивирус Pro')">Купить</button>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">Набор</span>
+        <h3>150 пресетов для Lightroom</h3>
+        <p>Стили для портрета, города и путешествий. Совместимы с мобильной версией.</p>
+        <div class="card-footer">
+          <span class="price">790 ₽</span>
+          <button class="buy" onclick="buy('Пресеты для Lightroom')">Купить</button>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">E-book</span>
+        <h3>Личный бренд с нуля</h3>
+        <p>Практическое руководство на 180 страниц: от позиционирования до продвижения.</p>
+        <div class="card-footer">
+          <span class="price">590 ₽</span>
+          <button class="buy" onclick="buy('Личный бренд с нуля')">Купить</button>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">Подписка</span>
+        <h3>Доступ к библиотеке</h3>
+        <p>Все шаблоны и материалы разом. Обновления каждую неделю.</p>
+        <div class="card-footer">
+          <span class="price">490 ₽/мес</span>
+          <button class="buy" onclick="buy('Подписка на библиотеку')">Подписаться</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="how">
+    <h2 class="section-title">Как это работает</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Выбираете товар</h3>
+        <p>Описание, состав и превью — прямо в карточке.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Оплачиваете</h3>
+        <p>Картой, СБП или любым удобным способом.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Получаете на почту</h3>
+        <p>Ссылка на скачивание приходит автоматически.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Пользуетесь</h3>
+        <p>Доступ не ограничен по времени. Вопросы — в поддержку.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="faq">
+    <h2 class="section-title">Частые вопросы</h2>
+    <details>
+      <summary>Как быстро я получу товар?</summary>
+      <p>Обычно в течение одной минуты после оплаты — на указанную почту придёт письмо со ссылкой на скачивание или с ключом активации.</p>
+    </details>
+    <details>
+      <summary>А если файл не открылся или ключ не подошёл?</summary>
+      <p>Напишите в поддержку — решим за час или вернём деньги. Возврат действует 14 дней.</p>
+    </details>
+    <details>
+      <summary>Можно оплатить из другой страны?</summary>
+      <p>Да, поддерживаем международные карты и платёжные сервисы. Валюта списывается по текущему курсу.</p>
+    </details>
+    <details>
+      <summary>Есть ли лицензия на купленные материалы?</summary>
+      <p>Да, ко всем товарам прилагается лицензия для личного и коммерческого использования — она приходит вместе с файлами.</p>
+    </details>
+  </section>
+
+  <section class="section container">
+    <div class="cta">
+      <h2>Готовы начать?</h2>
+      <p>Скачайте первый товар уже через минуту.</p>
+      <a href="#catalog" class="btn btn-primary">Перейти в каталог</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2026 DIGITAL STORE</div>
+    <div>
+      <a href="#">Оферта</a>
+      <a href="#">Политика конфиденциальности</a>
+      <a href="#">Поддержка</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // Тема
+  function toggleTheme() {
+    const html = document.documentElement;
+    html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", html.dataset.theme);
+  }
+  document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+
+  // Заглушка покупки — замените на реальную интеграцию (ЮKassa, Tinkoff и т. д.)
+  function buy(name) {
+    const toast = document.getElementById("toast");
+    toast.textContent = "«" + name + "» добавлен в корзину — подключите платёжный модуль";
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2500);
+  }
+</script>
+
+</body>
+</html>
